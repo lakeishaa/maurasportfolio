@@ -1515,3 +1515,52 @@ body:has(.staggered-row-scroll:hover) #gif-cursor {
     line-height: inherit;
   }
 }
+
+/* ====================
+size of intro for monitors
+==================== */
+
+/* Large desktop */
+@media (min-width: 1440px) {
+  h1#demo {
+    transform: scale(1.05);
+    transform-origin: top left;
+  }
+
+  .intro {
+    padding-bottom: 120px;
+  }
+}
+
+/* Full HD monitor */
+@media (min-width: 1920px) {
+  h1#demo {
+    transform: scale(1.4);
+  }
+
+  .intro {
+    padding-bottom: 240px;
+  }
+}
+
+/* QHD monitor */
+@media (min-width: 2560px) {
+  h1#demo {
+    transform: scale(1.8);
+  }
+
+  .intro {
+    padding-bottom: 380px;
+  }
+}
+
+/* 4K monitor */
+@media (min-width: 3840px) {
+  h1#demo {
+    transform: scale(2.8);
+  }
+
+  .intro {
+    padding-bottom: 730px;
+  }
+}
