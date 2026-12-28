@@ -871,7 +871,7 @@ body[data-page="about"] > .site-header {
   left: -0.6em;
 }
 .doodle-writes {
-  width: 15.5em;
+  width: 15em;
   top: -1.55em;
   left: -2.5em;
 }
@@ -881,7 +881,8 @@ body[data-page="about"] > .site-header {
   left: -3.3em;
 }
 .about-heading-doodle {
-  width: calc(var(--heading-size) * 1.86);
+  /* width: calc(var(--heading-size) * 1.86); */
+  width: calc(var(--heading-size) * 2.2);
 }
 
 @media (min-width: 601px) and (max-width: 1024px) {

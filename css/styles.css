@@ -940,3 +940,11 @@ body[data-page="home"] #demo * {
 /* =========================================
      ABOUT FOOTER
      ========================================= */
+
+/* to make no widow in landing description */
+@media (max-width: 600px) {
+  h1#demo {
+    font-size: calc((100vw - 40px) / 13);
+  }
+}
+
