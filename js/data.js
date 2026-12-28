@@ -1105,7 +1105,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/baskin//trolli/video-3.mov",
+            src: "assets/baskin//trolli/video-3.mp4",
             ratio: "portrait",
             autoplay: true,
             muted: true,
@@ -1663,7 +1663,7 @@ window.PORTFOLIO = [
         media: [
           {
             type: "video",
-            src: "assets/circle/main/video-1.mov",
+            src: "assets/circle/main/video-1.mp4",
             label: "",
             ratio: "portrait",
             autoplay: true,
@@ -1672,7 +1672,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/circle/main/video-2.mov",
+            src: "assets/circle/main/video-2.mp4",
             label: "",
             ratio: "portrait",
             autoplay: true,
@@ -1681,7 +1681,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/circle/main/video-3.mov",
+            src: "assets/circle/main/video-3.mp4",
             label: "",
             ratio: "portrait",
             autoplay: true,
@@ -1690,7 +1690,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/circle/main/video-4.mov",
+            src: "assets/circle/main/video-4.mp4",
             label: "",
             ratio: "portrait",
             autoplay: true,
