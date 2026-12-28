@@ -1105,7 +1105,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/baskin//trolli/video-3.mp4",
+            src: "assets/baskin/trolli/video-3.mp4",
             ratio: "portrait",
             autoplay: true,
             muted: true,
@@ -1207,7 +1207,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/baskin/island/video-3.mov",
+            src: "assets/baskin/island/video-3.mp4",
             ratio: "portrait",
             autoplay: true,
             muted: true,
@@ -1215,7 +1215,7 @@ window.PORTFOLIO = [
           },
           {
             type: "video",
-            src: "assets/baskin/island/video-4.mov",
+            src: "assets/baskin/island/video-4.mp4",
             ratio: "portrait",
             autoplay: true,
             muted: true,
