@@ -837,7 +837,7 @@ window.PORTFOLIO = [
 
     cover: "assets/freshpet/cover.png",
 
-    hoverImages: ["assets/freshpet/gif-1.gif"],
+    hoverImages: ["assets/freshpet/cover.gif"],
 
     // intro:
     //   'Hate crimes on college campuses are rising, but administrators are not acting enough to fight against it. <a href="https://colorofchange.org/" target="_blank" rel="noopener noreferrer">Color of Change</a> asked us to find a solution in a two-week competition, <a href="https://www.linkedin.com/company/indoor-recess/about/" target="_blank" rel="noopener noreferrer">Indoor Recess</a> \n\n Our response as Team 9? To say Shame On U to universities who have sheltered hate crimes, and expose their true colors. \n\n Awarded  <a href="https://www.linkedin.com/posts/indoor-recess_indoorrecess-students-advertising-activity-6684970387660431360-s6f-?utm_source=share&utm_medium=member_desktop&rcm=ACoAACETLtgBbBMSmUAaNVVXg83V9BXMqKlmoxs" target="_blank" rel="noopener noreferrer">Overall Winning Campaign, Best Creative, and Recess Monitor’s Pick</a>.',
