@@ -848,3 +848,29 @@ html.gif-cursor-on,
 html.gif-cursor-on * {
   cursor: none !important;
 }
+
+/* one body text style across the site */
+.project-intro,
+.work-copy p,
+.media-caption p,
+.project-credits p,
+.project-credits p *,
+.project-link-list a,
+.project-link-list a * {
+  font-family: var(--font-body) !important;
+  font-size: var(--type-small) !important;
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+/* no outline bold anywhere... */
+* {
+  -webkit-text-stroke: 0 !important;
+}
+
+/* ...except the landing page intro text */
+body[data-page="home"] #demo,
+body[data-page="home"] #demo * {
+  -webkit-text-stroke: 0.015em currentColor !important;
+  paint-order: stroke fill;
+}
