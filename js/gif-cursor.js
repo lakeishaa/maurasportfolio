@@ -1,58 +1,27 @@
-const gifCursor = document.getElementById("gif-cursor");
+(() => {
+  const cursor = document.getElementById("gif-cursor");
+  if (!cursor) return;
+  const root = document.documentElement;
 
-if (gifCursor) {
-  let x = 0;
-  let y = 0;
-  let frame = null;
-
-  function updateCursor() {
-    gifCursor.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-
-    gifCursor.style.opacity = "1";
-    frame = null;
+  // hiding the class brings the normal pointer back
+  function hide() {
+    cursor.style.opacity = "0";
+    root.classList.remove("gif-cursor-on");
   }
 
-  document.addEventListener(
-    "pointermove",
-    (e) => {
-      if (e.pointerType !== "mouse") return;
+  function move(e) {
+    // decide by what is being used right now, not by the device type
+    if (e.pointerType !== "mouse") return hide();
+    // if the GIF hasn't loaded (or failed), keep the normal pointer
+    if (!cursor.complete || !cursor.naturalWidth) return;
 
-      x = e.clientX;
-      y = e.clientY;
-
-      if (frame === null) {
-        frame = requestAnimationFrame(updateCursor);
-      }
-    },
-    { passive: true }
-  );
-
-  function hideCursor() {
-    if (frame !== null) {
-      cancelAnimationFrame(frame);
-      frame = null;
-    }
-
-    gifCursor.style.opacity = "0";
+    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    cursor.style.opacity = "1";
+    root.classList.add("gif-cursor-on");
   }
 
-  document.documentElement.addEventListener("pointerleave", hideCursor);
-
-  window.addEventListener("blur", hideCursor);
-}
-
-// const gifCursor = document.getElementById("gif-cursor");
-
-// if (gifCursor) {
-//   document.addEventListener("pointermove", (e) => {
-//     if (e.pointerType !== "mouse") return;
-
-//     gifCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-
-//     gifCursor.style.opacity = "1";
-//   });
-
-//   document.addEventListener("mouseleave", () => {
-//     gifCursor.style.opacity = "0";
-//   });
-// }
+  document.addEventListener("pointermove", move, { passive: true });
+  document.addEventListener("pointerdown", move, { passive: true });
+  root.addEventListener("pointerleave", hide);
+  window.addEventListener("blur", hide);
+})();

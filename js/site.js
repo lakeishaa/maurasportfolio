@@ -297,10 +297,6 @@
       projects[(currentIndex - 1 + projects.length) % projects.length];
     const next = projects[(currentIndex + 1) % projects.length];
 
-    // const heroHTML = p.hero
-    //   ? `<div class="hero-media">${media(p.hero)}</div>`
-    //   : "";
-
     const sectionsHTML = (p.sections || [])
       .map((section, index) => {
         const assets = section.media || [];
@@ -327,26 +323,25 @@
           return `
             <section class="work-section staggered-section"
                      aria-label="${esc(section.title)}">
-        
+
               <div class="work-copy">
                 <h2 class="interactive-text">
                   ${String(index + 1).padStart(2, "0")}. ${esc(section.title)}
                 </h2>
                 ${section.description ? `<p>${section.description}</p>` : ""}
               </div>
-              
+
               <div class="staggered-gallery"
               aria-label="${esc(section.title)} gallery">
               <div class="staggered-track">
               ${rowsHTML}
               </div>
               </div>
-        
+
             </section>
           `;
         }
 
-        // <section class="work-section" aria-label="${esc(section.title)}"> put below return'
         return `
           <section class="work-section ${esc(section.className || "")}" aria-label="${esc(section.title)}">
             <div class="work-scroll" tabindex="0">
@@ -391,7 +386,7 @@
     root.innerHTML = `
       <article class="project-detail" data-project="${esc(p.slug)}">
 
-        
+
       <header class="project-heading-group">
         <p class="project-brand interactive-text">${esc(p.brand)}</p>
         <h1 class="project-heading">${esc(p.tagline)}</h1>
@@ -403,7 +398,7 @@
         ${sectionsHTML}
 
         <section class="project-bottom">
-          
+
         <div class="project-press">
         ${renderLinks(
           p.press,
@@ -623,51 +618,36 @@
   initGalleryCursor();
 
   function initGalleryHoverNudge() {
-    const galleries = document.querySelectorAll(".work-scroll");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    galleries.forEach((gallery) => {
-      let animationFrame = null;
-      let lastTime = null;
+    document.querySelectorAll(".work-scroll").forEach((gallery) => {
+      let timer = null;
 
-      // Adjust speed here (pixels per second)
-      const speed = 17;
-      // const speed = 25;
-
-      function animate(time) {
-        if (lastTime === null) lastTime = time;
-
-        const delta = (time - lastTime) / 1000;
-        lastTime = time;
-
-        const maxScroll = gallery.scrollWidth - gallery.clientWidth;
-
-        if (maxScroll > 0) {
-          gallery.scrollLeft = Math.min(
-            gallery.scrollLeft + speed * delta,
-            maxScroll
-          );
-        }
-
-        animationFrame = requestAnimationFrame(animate);
-      }
+      // if you scroll or click, don't pull the gallery back
+      const cancel = () => {
+        clearTimeout(timer);
+        timer = null;
+      };
+      gallery.addEventListener("wheel", cancel, { passive: true });
+      gallery.addEventListener("pointerdown", cancel);
 
       gallery.addEventListener("pointerenter", (e) => {
-        if (e.pointerType !== "mouse") return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-          return;
+        if (e.pointerType !== "mouse" || timer !== null) return;
 
-        if (animationFrame !== null) return;
+        const start = gallery.scrollLeft;
+        const room = gallery.scrollWidth - gallery.clientWidth - start;
+        if (room <= 0) return;
 
-        lastTime = null;
-        animationFrame = requestAnimationFrame(animate);
-      });
+        // nudge distance in px
+        gallery.scrollTo({
+          left: start + Math.min(60, room),
+          behavior: "smooth",
+        });
 
-      gallery.addEventListener("pointerleave", () => {
-        if (animationFrame !== null) {
-          cancelAnimationFrame(animationFrame);
-          animationFrame = null;
-        }
-        lastTime = null;
+        timer = setTimeout(() => {
+          gallery.scrollTo({ left: start, behavior: "smooth" });
+          timer = null;
+        }, 500);
       });
     });
   }

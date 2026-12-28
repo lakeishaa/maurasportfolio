@@ -48,7 +48,7 @@ window.PORTFOLIO = [
     Press:
         <a href="https://www.mashed.com/1574149/baskin-robbins-new-menu-inspired-if-movie/" target="_blank" rel="noopener noreferrer">Mashed ⇢</a>
         <a href="https://ktla.com/video/if-partners-with-baskin-robbins-to-treat-your-imagination-and-taste-buds/9662877/" target="_blank" rel="noopener noreferrer">KTLA5 ⇢</a>
-        <a href="https://www.nasdaq.com/press-release/treat-your-imagination-with-baskin-robbins-exclusive-if-movie-menu-2024-05-01">Nasdaq ⇢</a>
+        <a href="https://www.nasdaq.com/press-release/treat-your-imagination-with-baskin-robbins-exclusive-if-movie-menu-2024-05-01" target="_blank" rel="noopener noreferrer">Nasdaq ⇢</a>
         <a href="https://www.foodworldnews.com/articles/70845/20240507/bring-imagination-life-baskin-robbins-movie-experience.htm" target="_blank" rel="noopener noreferrer">Food World News ⇢</a>
         <a href="https://comicbook.com/movies/news/if-movie-website-imaginary-friends-generator/" target="_blank" rel="noopener noreferrer">Comic Book ⇢</a>`,
 
@@ -827,6 +827,188 @@ window.PORTFOLIO = [
   },
 
   /* ======================================
+       10. FRESHPET
+    ====================================== */
+  {
+    slug: "freshpet",
+    brand: "Freshpet",
+    tagline: "Paid Social",
+    shape: "portrait",
+
+    cover: "assets/freshpet/cover.png",
+
+    hoverImages: ["assets/freshpet/gif-1.gif"],
+
+    // intro:
+    //   'Hate crimes on college campuses are rising, but administrators are not acting enough to fight against it. <a href="https://colorofchange.org/" target="_blank" rel="noopener noreferrer">Color of Change</a> asked us to find a solution in a two-week competition, <a href="https://www.linkedin.com/company/indoor-recess/about/" target="_blank" rel="noopener noreferrer">Indoor Recess</a> \n\n Our response as Team 9? To say Shame On U to universities who have sheltered hate crimes, and expose their true colors. \n\n Awarded  <a href="https://www.linkedin.com/posts/indoor-recess_indoorrecess-students-advertising-activity-6684970387660431360-s6f-?utm_source=share&utm_medium=member_desktop&rcm=ACoAACETLtgBbBMSmUAaNVVXg83V9BXMqKlmoxs" target="_blank" rel="noopener noreferrer">Overall Winning Campaign, Best Creative, and Recess Monitor’s Pick</a>.',
+
+    heroBlocks: [
+      {
+        type: "text",
+        content:
+          "Does a real vet on camera build more trust with dog owners? To find out, we put Freshpet’s transparency to the ultimate A/B test—launching two campaigns at the exact same time.",
+        // links: [
+        //   {
+        //     text: "Color of Change",
+        //     url: "https://colorofchange.org/",
+        //   },
+        //   {
+        //     text: "Indoor Recess",
+        //     url: "https://www.indoorrecess.com/",
+        //   },
+        // ],
+        col: 4,
+        span: 3,
+        row: 1,
+      },
+      {
+        type: "text",
+        content:
+          "Introducing, 'That Freshpet Feeling' vs. 'Fur-quently Asked Question' \n \n A (best in) showdown between two paid social campaigns. ",
+        link: {
+          text: "Overall Winning Campaign, Best Creative, and Recess Monitor’s Pick.",
+          url: "https://www.linkedin.com/posts/indoor-recess_indoorrecess-students-advertising-activity-6684970387660431360-s6f-?utm_source=share&utm_medium=member_desktop&rcm=ACoAACETLtgBbBMSmUAaNVVXg83V9BXMqKlmoxs",
+        },
+        col: 5,
+        span: 3,
+        row: 2,
+      },
+      // {
+      //   type: "image",
+      //   src: "assets/freshpet/gif-1.gif",
+      //   col: 8,
+      //   span: 2,
+      //   row: 3,
+      // },
+      // {
+      //   type: "image",
+      //   src: "assets/freshpet/gif-2.gif",
+      //   col: 10,
+      //   span: 2,
+      //   row: 3,
+      // },
+      {
+        type: "image",
+        src: "assets/freshpet/gif-1.gif",
+        col: 8,
+        span: 2,
+        row: 1,
+        className: "tall-media",
+        // className: "gallery-large",
+      },
+      {
+        type: "image",
+        src: "assets/freshpet/gif-2.gif",
+        col: 10,
+        span: 2,
+        row: 1,
+        className: "tall-media",
+      },
+    ],
+
+    hero: {
+      type: "image",
+      src: "assets/color-of-change/logo-2.webp",
+    },
+
+    sections: [
+      {
+        title: "That Freshpet Feeling",
+        // className: "gallery-large",
+        // layout: "editorial",
+        description:
+          "For our campaign without a vet, I wrote spots that flexes a dog's best features and his dream domestic life—all thanks to Freshpet and it’s vet-developed formula.",
+        media: [
+          {
+            type: "video",
+            src: "assets/freshpet/freshpet-feeling/video-1.mp4",
+            label: "",
+            ratio: "wide",
+            // autoplay: true,
+            muted: true,
+            loop: true,
+            controls: true,
+          },
+          {
+            type: "video",
+            src: "assets/freshpet/freshpet-feeling/video-2.mp4",
+            label: "",
+            ratio: "portrait",
+            // autoplay: true,
+            muted: true,
+            loop: true,
+            controls: true,
+          },
+          {
+            type: "image",
+            src: "assets/freshpet/freshpet-feeling/image-3.png",
+            ratio: "portrait",
+          },
+        ],
+      },
+      {
+        title: "Fur-quently Asked Questions",
+        className: "gallery-tall",
+        description:
+          "For our campaign with a vet, we asked Freshpet's Dr. Lisa Weeth common questions about Freshpet with the help of a furry BFF.",
+        media: [
+          {
+            type: "video",
+            src: "assets/freshpet/faq/video-1.mp4",
+            label: "",
+            ratio: "wide",
+            // autoplay: true,
+            muted: true,
+            loop: true,
+            controls: true,
+          },
+          {
+            type: "video",
+            src: "assets/freshpet/faq/video-2.mp4",
+            label: "",
+            ratio: "portrait",
+            // autoplay: true,
+            muted: true,
+            loop: true,
+            controls: true,
+          },
+          {
+            type: "image",
+            src: "assets/freshpet/faq/image-3.png",
+            ratio: "portrait",
+          },
+        ],
+      },
+      {
+        title: "The Results",
+        className: "gallery-tall",
+        description: "Still callibrating. Please hold!",
+        media: [
+          {
+            type: "image",
+            // src: "assets/color-of-change/twitter/image-1.webp",
+          },
+          {
+            type: "image",
+            // src: "assets/color-of-change/twitter/image-2.webp",
+          },
+          {
+            type: "image",
+            // src: "assets/color-of-change/twitter/image-3.webp",
+          },
+        ],
+      },
+    ],
+
+    credits: [
+      { role: "Agency", name: "We Are Social" },
+      { role: "Creative Director", name: "Karen King" },
+      { role: "Art Director", name: "Jess Mendez" },
+      { role: "Copywriter", name: "Me!" },
+    ],
+  },
+
+  /* ======================================
        04. BASKIN-ROBBINS
     ====================================== */
 
@@ -934,6 +1116,11 @@ window.PORTFOLIO = [
           //   src: "assets/baskin/trolli/image-2.png",
           //   ratio: "portrait",
           // },
+          {
+            type: "image",
+            src: "assets/baskin/trolli/image-1.png",
+            ratio: "portrait",
+          },
         ],
       },
       {
@@ -965,6 +1152,11 @@ window.PORTFOLIO = [
           {
             type: "image",
             src: "assets/baskin/sydney/image-4.webp",
+            ratio: "portrait",
+          },
+          {
+            type: "image",
+            src: "assets/baskin/sydney/image-5.png",
             ratio: "portrait",
           },
           // {
@@ -1029,6 +1221,11 @@ window.PORTFOLIO = [
             muted: true,
             loop: true,
           },
+          {
+            type: "image",
+            src: "assets/baskin/island/image-5.png",
+            ratio: "portrait",
+          },
         ],
       },
       {
@@ -1054,6 +1251,35 @@ window.PORTFOLIO = [
           {
             type: "image",
             src: "assets/baskin/galactic/image-2.webp",
+            ratio: "portrait",
+          },
+          {
+            type: "video",
+            src: "assets/baskin/galactic/video-1.mp4",
+            ratio: "portrait",
+            autoplay: true,
+            muted: true,
+            loop: true,
+          },
+          {
+            type: "video",
+            src: "assets/baskin/galactic/video-2.mp4",
+            ratio: "portrait",
+            autoplay: true,
+            muted: true,
+            loop: true,
+          },
+          {
+            type: "video",
+            src: "assets/baskin/galactic/video-3.mp4",
+            ratio: "portrait",
+            autoplay: true,
+            muted: true,
+            loop: true,
+          },
+          {
+            type: "image",
+            src: "assets/baskin/galactic/image-5.png",
             ratio: "portrait",
           },
         ],
@@ -1917,7 +2143,7 @@ window.PORTFOLIO = [
     ],
 
     credits: [
-      { role: "Art Director", name: " Elizabeth Ustinov\nJennifer LaTorraca" },
+      { role: "Art Director", name: "Elizabeth Ustinov\nJennifer LaTorraca" },
       { role: "Copywriter", name: "Isabella Ciardelli\nMe!" },
     ],
   },
