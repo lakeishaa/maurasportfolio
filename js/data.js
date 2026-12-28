@@ -1376,36 +1376,62 @@ window.PORTFOLIO = [
       // ratio: "",
     },
 
+    // heroBlocks: [
+    //   {
+    //     type: "text",
+    //     content: "Good bye winter hermitting. Hello to your next era.",
+    //     col: 1,
+    //     span: 2,
+    //     row: 1,
+    //   },
+    //   {
+    //     type: "text",
+    //     content:
+    //       "For Walmart’s spring campaign in 2024, we channeled big new year, new me energy through 6 paid social spots–all shot with an iPhone.",
+    //     col: 1,
+    //     span: 2,
+    //     row: 2,
+    //   },
+    //   {
+    //     type: "text",
+    //     content:
+    //       "Whether you’re becoming a pro pet parent or a proud homebody, we showed how Walmart can be your partner in your next era.",
+    //     col: 2,
+    //     span: 3,
+    //     row: 3,
+    //   },
+    //   {
+    //     type: "hero",
+    //     col: 6,
+    //     span: 3,
+    //     row: 1,
+    //     className: "portrait-hero",
+    //   },
+    // ],
+
     heroBlocks: [
       {
         type: "text",
-        content: "Good bye winter hermitting. Hello to your next era.",
-        col: 1,
+        content:
+          "Good bye winter hermitting. Hello to your next era.\n\nFor Walmart’s spring campaign in 2024, we channeled big new year, new me energy through 6 paid social spots–all shot with an iPhone.",
+        col: 2,
         span: 2,
         row: 1,
       },
       {
         type: "text",
         content:
-          "For Walmart’s spring campaign in 2024, we channeled big new year, new me energy through 6 paid social spots–all shot with an iPhone.",
-        col: 1,
+          "Whether you’re becoming a pro pet parent or a proud homebody, we showed how Walmart can be your partner in your next era.",
+        col: 3,
         span: 2,
         row: 2,
-      },
-      {
-        type: "text",
-        content:
-          "Whether you’re becoming a pro pet parent or a proud homebody, we showed how Walmart can be your partner in your next era.",
-        col: 2,
-        span: 3,
-        row: 3,
       },
       {
         type: "hero",
         col: 6,
         span: 3,
         row: 1,
-        className: "portrait-hero",
+        className: "tall-media portrait-hero",
       },
     ],
 

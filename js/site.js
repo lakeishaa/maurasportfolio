@@ -177,7 +177,8 @@
       })
       .join("");
 
-    return `<div class="project-hero-grid ${p.slug === "walmart" ? "walmart-hero-grid" : ""}">${blocks}</div>`;
+    // return `<div class="project-hero-grid ${p.slug === "walmart" ? "walmart-hero-grid" : ""}">${blocks}</div>`;
+    return `<div class="project-hero-grid">${blocks}</div>`;
   }
 
   function home() {
