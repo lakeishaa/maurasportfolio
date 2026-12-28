@@ -42,7 +42,7 @@
       content = `
     <video
       class="${cls}"
-      src="${esc(url(m.src))}"
+      src="${esc(url(m.src))}${autoplay || m.poster ? "" : "#t=0.001"}"
       ${autoplay ? "autoplay" : ""}
       ${muted ? "muted" : ""}
       ${loop ? "loop" : ""}
