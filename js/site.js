@@ -39,22 +39,17 @@
       const loop = m.loop === true;
       const controls = m.controls === true || !autoplay;
 
-      // uses your poster, or looks for "video-1-poster.jpg" beside "video-1.mp4"
-      const poster = url(
-        m.poster || m.src.replace(/\.(mp4|mov)$/i, "-poster.jpg")
-      );
-      const src = esc(url(m.src));
-
       content = `
     <video
       class="${cls}"
-      ${autoplay ? `data-autoplay data-src="${src}"` : `src="${src}#t=0.001"`}
+      src="${esc(url(m.src))}${autoplay || m.poster ? "" : "#t=0.001"}"
+      ${autoplay ? "autoplay" : ""}
       ${muted ? "muted" : ""}
       ${loop ? "loop" : ""}
       ${controls ? "controls" : ""}
       playsinline
-      preload="${autoplay ? "none" : "metadata"}"
-      poster="${esc(poster)}"
+      preload="${autoplay ? "auto" : "metadata"}"
+      ${m.poster && url(m.poster) ? `poster="${esc(url(m.poster))}"` : ""}
     ></video>`;
     } else if (m.type === "image" && url(m.src)) {
       const imageHTML = `
@@ -182,7 +177,8 @@
       })
       .join("");
 
-    return `<div class="project-hero-grid ${p.slug === "walmart" ? "walmart-hero-grid" : ""}">${blocks}</div>`;
+    // return `<div class="project-hero-grid ${p.slug === "walmart" ? "walmart-hero-grid" : ""}">${blocks}</div>`;
+    return `<div class="project-hero-grid">${blocks}</div>`;
   }
 
   function home() {
@@ -710,23 +706,4 @@
   initMobileSwipeHint();
 
   initGalleryHoverNudge();
-  // load and play autoplay videos only while they are on screen
-  function initLazyVideos() {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(({ target: video, isIntersecting }) => {
-          if (!isIntersecting) return video.pause();
-          if (!video.getAttribute("src")) video.src = video.dataset.src;
-          video.muted = true;
-          video.play().catch(() => {});
-        });
-      },
-      { rootMargin: "200px 0px" }
-    );
-    document
-      .querySelectorAll("video[data-autoplay]")
-      .forEach((video) => observer.observe(video));
-  }
-
-  initLazyVideos();
 })();
