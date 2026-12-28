@@ -653,56 +653,53 @@
   }
 
   function initMobileSwipeHint() {
-    if (!window.matchMedia("(max-width: 1100px)").matches) return;
+    // any touch screen (including wide tablets) or a narrow window
+    const small = "(hover: none), (pointer: coarse), (max-width: 1100px)";
+    if (!window.matchMedia(small).matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const galleries = document.querySelectorAll(
-      ".work-scroll, .staggered-row-scroll"
-    );
+    function nudge(gallery) {
+      if (gallery.dataset.visible !== "true") return;
+      if (gallery.dataset.hintPlayed === "true") return;
+
+      const start = gallery.scrollLeft;
+      const room = gallery.scrollWidth - gallery.clientWidth - start;
+      if (room <= 0) return; // media may not have loaded yet
+
+      gallery.dataset.hintPlayed = "true";
+      gallery.scrollTo({
+        left: start + Math.min(80, room),
+        behavior: "smooth",
+      });
+
+      const timer = setTimeout(() => {
+        gallery.scrollTo({ left: start, behavior: "smooth" });
+      }, 700);
+      // if they start swiping, don't pull the row back
+      gallery.addEventListener("touchstart", () => clearTimeout(timer), {
+        once: true,
+        passive: true,
+      });
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const gallery = entry.target;
-
-          // Reset when gallery leaves the screen
-          if (!entry.isIntersecting) {
-            gallery.dataset.hintPlayed = "false";
-            return;
-          }
-
-          // Only animate once per appearance
-          if (gallery.dataset.hintPlayed === "true") return;
-
-          const maxScroll = gallery.scrollWidth - gallery.clientWidth;
-          if (maxScroll <= 0) return;
-
-          gallery.dataset.hintPlayed = "true";
-
-          const start = gallery.scrollLeft;
-          const distance = Math.min(80, maxScroll - start);
-
-          // Slide left
-          gallery.scrollTo({
-            left: start + distance,
-            behavior: "smooth",
-          });
-
-          // Slide back
-          setTimeout(() => {
-            gallery.scrollTo({
-              left: start,
-              behavior: "smooth",
-            });
-          }, 700);
+          gallery.dataset.visible = String(entry.intersectionRatio >= 0.3);
+          if (!entry.isIntersecting) gallery.dataset.hintPlayed = "false";
+          nudge(gallery);
         });
       },
-      {
-        threshold: 0.5,
-      }
+      { threshold: [0, 0.3] }
     );
 
-    galleries.forEach((gallery) => observer.observe(gallery));
+    document.querySelectorAll(".work-scroll").forEach((gallery) => {
+      observer.observe(gallery);
+      // try again once images or videos get their width
+      gallery.addEventListener("load", () => nudge(gallery), true);
+      gallery.addEventListener("loadedmetadata", () => nudge(gallery), true);
+    });
   }
 
   initMobileSwipeHint();
