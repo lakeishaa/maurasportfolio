@@ -976,3 +976,35 @@ body[data-page="home"] #demo * {
     max-height: 90vh; /* stops huge images on ultrawide */
   }
 }
+
+/* large and ultrawide screens */
+@media (min-width: 1800px) {
+  :root {
+    --type-small: 1.0625rem;
+    --type-medium: 1.3rem;
+  }
+
+  /* project pages: centred column with side margins */
+  .project-detail {
+    max-width: 105rem;
+    margin-inline: auto;
+  }
+  .hero-block video.media-item,
+  .hero-block img.media-item {
+    max-height: 72vh;
+  }
+
+  /* line Home and About up with the project column */
+  body:has(#project-root) .site-header {
+    padding-inline: max(
+      var(--page-gutter),
+      calc((100% - 105rem) / 2 + var(--page-gutter))
+    );
+  }
+
+  /* about page: scale up text, photo and doodles together */
+  .about-canvas,
+  .about-extras {
+    zoom: 1.3;
+  }
+}
