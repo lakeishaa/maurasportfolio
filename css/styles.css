@@ -948,3 +948,31 @@ body[data-page="home"] #demo * {
   }
 }
 
+/* updated responsiveness */
+/* homepage: keep the 13-inch proportions on bigger screens */
+@media (min-width: 601px) {
+  body[data-page="home"] {
+    --page-gutter: 5vw;
+  }
+  body[data-page="home"] #demo {
+    font-size: 4.5vw !important;
+    max-width: 20.2em; /* keeps the same line breaks */
+    transform: none !important;
+  }
+  body[data-page="home"] .intro {
+    padding: 3vw var(--page-gutter) 6vw;
+  }
+  body[data-page="home"] .project-grid {
+    max-width: none;
+    padding-top: 4vw;
+  }
+  body[data-page="home"] .site-header,
+  body[data-page="home"] .site-header a,
+  body[data-page="home"] .card-caption,
+  body[data-page="home"] .card-caption .brand {
+    font-size: max(1rem, 1.35vw);
+  }
+  body[data-page="home"] .project-card .cover {
+    max-height: 90vh; /* stops huge images on ultrawide */
+  }
+}
