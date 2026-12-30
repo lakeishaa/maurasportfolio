@@ -948,15 +948,22 @@ body[data-page="home"] #demo * {
   }
 }
 
-/* updated responsiveness */
-/* homepage: keep the 13-inch proportions on bigger screens */
+/* =========================================
+     updated responsiveness
+========================================= */
+
+/* ===== shared sizing: tablet and up (all pages) ===== */
 @media (min-width: 601px) {
-  body[data-page="home"] {
+  :root {
     --page-gutter: 5vw;
+    --type-small: clamp(0.875rem, 0.8vw, 1.625rem);
+    --type-medium: clamp(1rem, 1.15vw, 2.25rem);
   }
+
+  /* homepage */
   body[data-page="home"] #demo {
     font-size: 4.5vw !important;
-    max-width: 20.2em; /* keeps the same line breaks */
+    max-width: 20.2em;
     transform: none !important;
   }
   body[data-page="home"] .intro {
@@ -966,45 +973,62 @@ body[data-page="home"] #demo * {
     max-width: none;
     padding-top: 4vw;
   }
-  body[data-page="home"] .site-header,
-  body[data-page="home"] .site-header a,
-  body[data-page="home"] .card-caption,
-  body[data-page="home"] .card-caption .brand {
-    font-size: max(1rem, 1.35vw);
-  }
   body[data-page="home"] .project-card .cover {
-    max-height: 90vh; /* stops huge images on ultrawide */
+    max-height: 90vh;
   }
 }
 
-/* large and ultrawide screens */
+/* about page uses the same margins as the others */
+@media (min-width: 1025px) {
+  body[data-page="about"] .about-canvas,
+  body[data-page="about"] .about-extras,
+  body[data-page="about"] .about-footer {
+    max-width: none;
+    padding-inline: var(--page-gutter);
+  }
+  body[data-page="about"] .about-footer::before {
+    left: var(--page-gutter);
+    right: var(--page-gutter);
+  }
+}
+
+/* ===== large and ultrawide screens ===== */
 @media (min-width: 1800px) {
   :root {
-    --type-small: 1.0625rem;
-    --type-medium: 1.3rem;
+    --page-gutter: 8vw; /* side margins for every page */
+    --gallery-base: 22vw;
   }
-
-  /* project pages: centred column with side margins */
-  .project-detail {
-    max-width: 105rem;
-    margin-inline: auto;
+  body[data-page="home"] #demo {
+    font-size: 4.1vw !important;
+  }
+  .project-heading {
+    font-size: 2.7vw;
+    max-width: none;
   }
   .hero-block video.media-item,
   .hero-block img.media-item {
     max-height: 72vh;
   }
-
-  /* line Home and About up with the project column */
-  body:has(#project-root) .site-header {
-    padding-inline: max(
-      var(--page-gutter),
-      calc((100% - 105rem) / 2 + var(--page-gutter))
-    );
+  .project-bottom {
+    grid-template-columns: repeat(2, minmax(0, 24vw));
   }
 
-  /* about page: scale up text, photo and doodles together */
-  .about-canvas,
-  .about-extras {
-    zoom: 1.3;
+  body[data-page="about"] {
+    --zoom: 1.25;
+  }
+  body[data-page="about"] .about-canvas,
+  body[data-page="about"] .about-extras {
+    zoom: var(--zoom);
+    --type-medium: 1.125rem;
+    padding-inline: calc(var(--page-gutter) / var(--zoom));
+  }
+  body[data-page="about"] .about-footer {
+    font-size: var(--type-small);
+  }
+}
+
+@media (min-width: 2600px) {
+  body[data-page="about"] {
+    --zoom: 1.7;
   }
 }
